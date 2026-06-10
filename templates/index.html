@@ -5,7 +5,7 @@
 {% block contenu %}
 
 <h1>Higher Lower - Jeux Vidéo</h1>
-<p>Quel jeu a le <strong>PLUS DE JOUEURS ???</strong></p>
+<p>Quel jeu a le <strong>PLUS DE JOUEURS</strong> ACTIFS ???</p>
 <p>Score actuel : <strong>{{ score }}</strong></p>
 
 <hr>
@@ -31,13 +31,13 @@
                     <h2>{{ jeu1.nom }}</h2>
                     <p>Type : {{ jeu1.type }}</p>
                     <p>{{ jeu1.description }}</p>
-                    <!-- Ce bouton envoie l'id du jeu 1 comme choix -->
+                    <!-- Ce bouton envoie id jeu 1 -->
                     <button type="submit" name="id_choix" value="{{ jeu1._id }}">
                         Choisir {{ jeu1.nom }}
                     </button>
                 </td>
 
-                <!-- Séparation visuelle -->
+                <!-- Séparation -->
                 <td style="padding: 20px; text-align: center;">
                     <h2>VS</h2>
                 </td>
@@ -50,7 +50,7 @@
                     <h2>{{ jeu2.nom }}</h2>
                     <p>Type : {{ jeu2.type }}</p>
                     <p>{{ jeu2.description }}</p>
-                    <!-- Ce bouton envoie l'id du jeu 2 comme choix -->
+                    <!-- Ce bouton envoie id jeu 2 -->
                     <button type="submit" name="id_choix" value="{{ jeu2._id }}">
                         Choisir {{ jeu2.nom }}
                     </button>
