@@ -1,1 +1,1 @@
-web: gunicorn main:__name__
+web: gunicorn main:app
