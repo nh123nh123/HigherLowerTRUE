@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block titre %} Classement {% endblock %}
+
+{% block contenu %}
+
+<h1>Classement</h1>
+
+{% if users %}
+
+    <table border ="1">
+        <tr>
+            <th>Position</th>
+            <th>Pseudo</th>
+            <th>Meilleur SCORE</th>
+        </tr>
+
+        {% for utilisateur in users %}
+        <tr>
+            <td>{{ loop.index }}</td>
+            <td>
+                {{ utilisateur.pseudo }}
+                {% if utilisateur.pseudo == pseudo %}
+                    🔥🔥 (TOI) 
+                {% endif %}
+            </td>
+            <td>{{ utilisateur.meilleur_score }}</td>
+        </tr>
+        {% endfor %}
+
+    </table>
+
+{% else %}
+    <p>Aucun score enregistré pour l'instant, dommage...</p>
+{% endif %}
+
+<br>
+<a href="/">Retour au jeu</a>
+
+{% endblock %}

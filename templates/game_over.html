@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block titre %}Game Over{% endblock %}
+
+{% block contenu %}
+
+<h1>GameOver !..</h1>
+<p>SCORE FINAL : <strong>{{ score }}</strong></p>
+
+<hr>
+
+{% if pseudo %}
+    <p>Connecté en tant que<strong>{{ pseudo }}</strong>.</p>
+    <form action="/enregistrer_score" method="POST">
+        <button type="submit">Enregistrer mon score</button>
+    </form>
+    <br>
+{% else %}
+    <p>Tu n'es pas connecté encore. Connecte-toi pour enregistrer ton score !!</p>
+    <a href="/login" class="link-btn">Se connecter</a> <a href="/signin" class="link-btn">S'inscrire</a>
+    <br><br>
+{% endif %}
+
+<a href="/" class="link-btn">Rejouer</a>
+<a href="/classement" class="link-btn">Jeter un oeil au classement</a>
+
+{% endblock %}

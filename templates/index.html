@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+
+{% block titre %}Higher Lower - Game Edition{% endblock %}
+
+{% block contenu %}
+
+<h1>Higher Lower - Jeux Vidéo</h1>
+<p>Quel jeu a le <strong>PLUS DE JOUEURS ???</strong></p>
+<p>Score actuel : <strong>{{ score }}</strong></p>
+
+<hr>
+
+{% if jeu1 and jeu2 %}
+
+    <form action="/choisir" method="POST">
+
+        <input type="hidden" name="joueurs_jeu1" value="{{ jeu1.joueurs }}">
+        <input type="hidden" name="joueurs_jeu2" value="{{ jeu2.joueurs }}">
+        <input type="hidden" name="id_jeu1" value="{{ jeu1._id }}">
+        <input type="hidden" name="id_jeu2" value="{{ jeu2._id }}">
+
+        <!-- 2 cartes de jeu côte à côte -->
+        <table>
+            <tr>
+
+                <!-- Jeu 1 -->
+                <td style="padding: 20px; border: 1px solid black; text-align: center; width: 300px;">
+                    {% if jeu1.image %}
+                        <img src="{{ jeu1.image }}" alt="{{ jeu1.nom }}" width="200"><br>
+                    {% endif %}
+                    <h2>{{ jeu1.nom }}</h2>
+                    <p>Type : {{ jeu1.type }}</p>
+                    <p>{{ jeu1.description }}</p>
+                    <!-- Ce bouton envoie l'id du jeu 1 comme choix -->
+                    <button type="submit" name="id_choix" value="{{ jeu1._id }}">
+                        Choisir {{ jeu1.nom }}
+                    </button>
+                </td>
+
+                <!-- Séparation visuelle -->
+                <td style="padding: 20px; text-align: center;">
+                    <h2>VS</h2>
+                </td>
+
+                <!-- Jeu 2 -->
+                <td style="padding: 20px; border: 1px solid black; text-align: center; width: 300px;">
+                    {% if jeu2.image %}
+                        <img src="{{ jeu2.image }}" alt="{{ jeu2.nom }}" width="200"><br>
+                    {% endif %}
+                    <h2>{{ jeu2.nom }}</h2>
+                    <p>Type : {{ jeu2.type }}</p>
+                    <p>{{ jeu2.description }}</p>
+                    <!-- Ce bouton envoie l'id du jeu 2 comme choix -->
+                    <button type="submit" name="id_choix" value="{{ jeu2._id }}">
+                        Choisir {{ jeu2.nom }}
+                    </button>
+                </td>
+
+            </tr>
+        </table>
+
+    </form>
+
+{% else %}
+    <p>Aucun jeu trouvé dans la base de données...</p>
+{% endif %}
+
+{% endblock %}

@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block titre %}Higher Lower{% endblock %}</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background-color: #f7f4ed;
+            background-image:
+                radial-gradient(ellipse at 50% 0%, rgba(255, 215, 120, 0.18) 0%, transparent 60%),
+                radial-gradient(ellipse at 80% 100%, rgba(180, 210, 240, 0.12) 0%, transparent 50%);
+            min-height: 100vh;
+            color: #2c2416;
+        }
+        body > *:not(nav):not(hr) {
+            max-width: 880px;
+            margin-left: auto;
+            margin-right: auto;
+            padding-left: 24px;
+            padding-right: 24px;
+        }
+
+        nav {
+            text-align: center;
+            padding: 18px 24px;
+            background: #fffdf9;
+            border-bottom: 2px solid #e5d9c0;
+            font-size: 1rem;
+            letter-spacing: 0.01em;
+        }
+
+        nav a {
+            color: #5c4b2b;
+            text-decoration: none;
+            font-weight: 600;
+            margin: 0 8px;
+            padding: 4px 2px;
+            border-bottom: 2px solid transparent;
+            transition: border-color 0.15s;
+        }
+
+        nav a:hover {
+            border-bottom-color: #c9a84c;
+        }
+
+        h1, h2, h3 {
+            text-align: center;
+        }
+
+        h1 {
+            margin-top: 32px;
+            font-size: 2.2rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+        }
+
+        h2 {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        button, .btn, input[type="submit"] {
+            display: inline-block;
+            padding: 12px 28px;
+            font-size: 1rem;
+            font-weight: 700;
+            font-family: inherit;
+            color: #2c2416;
+            background: #ffe9b8;
+            border: 2px solid #2c2416;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background 0.15s;
+        }
+
+        button:hover, .btn:hover, input[type="submit"]:hover {
+            background: #ffe19c;
+        }
+        a.link-btn {
+            display: inline-block;
+            padding: 10px 22px;
+            font-weight: 700;
+            color: #2c2416;
+            background: #ffe9b8;
+            border: 2px solid #2c2416;
+            border-radius: 6px;
+            text-decoration: none;
+            transition: background 0.15s;
+        }
+
+        a.link-btn:hover {
+            background: #ffe19c;
+        }
+
+        td.game-card {
+            padding: 20px;
+            border: 2px solid #2c2416;
+            text-align: center;
+            width: 300px;
+            background: #fffdf9;
+            border-radius: 8px;
+            box-shadow: 4px 4px 0 rgba(44, 36, 22, 0.08);
+        }
+
+        hr {
+            border: none;
+            border-top: 2px dashed #e5d9c0;
+            max-width: 880px;
+            margin: 24px auto;
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="/">Accueil</a> |
+        <a href="/classement">Scoreboard</a> |
+
+        {% if session.pseudo %}
+            Bonjour <strong>{{ session.pseudo }}</strong> !!
+            {% if session.role == "admin" %}
+                | <a href="/admin">Admin</a>
+            {% endif %}
+            | <a href="/deconnexion">Se déconnecter</a>
+        {% else %}
+            <a href="/login">Se connecter</a> |
+            <a href="/signin">S'inscrire</a>
+        {% endif %}
+    </nav>
+
+    <hr>
+
+    {% block contenu %}
+    {% endblock %}
+
+</body>
+</html>

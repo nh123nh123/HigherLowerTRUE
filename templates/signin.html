@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block titre %}Inscription{% endblock %}
+
+{% block contenu %}
+
+<h1>Créer un compte</h1>
+
+{% if erreur %}
+    <p style="color: red;">{{ erreur }}</p>
+{% endif %}
+
+<form action="/signin" method="POST">
+
+    <label for="pseudo">Pseudo :</label><br>
+    <input type="text" id="pseudo" name="pseudo" required><br><br>
+
+    <label for="mot_de_passe">Mot de passe :</label><br>
+    <input type="password" id="mot_de_passe" name="mot_de_passe" required><br><br>
+
+    <button type="submit">Créer mon COMPTE</button>
+
+</form>
+
+<br>
+<p>Déjà un compte ? <a href="/login">Connecte-toi !!</a></p>
+
+{% endblock %}

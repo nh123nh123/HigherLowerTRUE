@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block titre %}Connexion{% endblock %}
+
+{% block contenu %}
+
+<h1>Connexion</h1>
+
+{% if erreur %}
+    <p style="color: red;">{{ erreur }}</p>
+{% endif %}
+
+
+<form action="/login" method="POST">
+
+    <label for="pseudo">Pseudo :</label><br>
+    <input type="text" id="pseudo" name="pseudo" required><br><br>
+
+    <label for="mot_de_passe">Mot de passe :</label><br>
+    <input type="password" id="mot_de_passe" name="mot_de_passe" required><br><br>
+
+    <button type="submit">Connexion</button>
+
+</form>
+
+<br>
+<p>Pas de compte ? <a href="/signin">Inscris-toi !!</a></p>
+
+{% endblock %}

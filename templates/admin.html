@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+
+{% block titre %}Admin - Higher Lower{% endblock %}
+
+{% block contenu %}
+
+<h1>Page Admin</h1>
+<p>Bienvenue, vénérable admin. Modifie ici le nombre de joueurs d'un jeu.</p>
+
+<!-- Mess de confiramtion ou erreur-->
+{% if message %}
+    <p><strong>{{ message }}</strong></p>
+{% endif %}
+
+<hr>
+
+<!-- Modif nombre de joueurs -->
+<form action = "/admin" method="POST">
+
+    <label for="nom_jeu">Nom du jeu à modifier :</label><br>
+    <!-- Lise déroulante pour les jeux -->
+    <select id="nom_jeu" name="nom_jeu">
+        {% for jeu in jeux %}
+            <option value="{{ jeu.nom }}">{{ jeu.nom }} (actuellement {{ jeu.joueurs }} joueurs)</option>
+        {% endfor %}
+    </select>
+    <br><br>
+
+    <label for="nouveaux_joueurs">Nouveau nombre de joueurs :</label><br>
+    <input type="number" id="nouveaux_joueurs" name="nouveaux_joueurs" min="0" required><br><br>
+
+    <button type="submit">Mettre à jour !</button>
+
+</form>
+
+<hr>
+
+<h2>Liste des jeux</h2>
+<table border = "1">
+    <tr>
+        <th>Nom</th>
+        <th>Type</th>
+        <th>Joueurs</th>
+    </tr>
+    {% for jeu in jeux %}
+    <tr>
+        <td>{{ jeu.nom }}</td>
+        <td>{{ jeu.type }}</td>
+        <td>{{ jeu.joueurs }}</td>
+    </tr>
+    {% endfor %}
+</table>
+
+{% endblock %}
